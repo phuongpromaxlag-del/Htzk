@@ -1,0 +1,6 @@
+{
+  "name": "HTZK Team",
+  "description": "Mạng xã hội và cộng đồng chính thức dành cho thương hiệu HTZK Team",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

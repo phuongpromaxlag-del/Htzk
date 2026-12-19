@@ -1,0 +1,144 @@
+{
+  "entities": {
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private account record containing PII isolated from public community profiles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "Public HTZK Team member profile with Facebook-style detailed intro and optional compressed avatar/cover photos.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "avatarData": { "type": "string" },
+        "coverData": { "type": "string" },
+        "role": { "type": "string", "enum": ["Thành viên", "Creator", "Designer", "Developer", "Media", "Community"] },
+        "coverKey": { "type": "string", "enum": ["hero", "spotlight", "event", "squad"] },
+        "workplace": { "type": "string" },
+        "education": { "type": "string" },
+        "currentCity": { "type": "string" },
+        "hometown": { "type": "string" },
+        "relationship": { "type": "string" },
+        "website": { "type": "string" },
+        "socialLinks": { "type": "string" },
+        "birthday": { "type": "string" },
+        "phone": { "type": "string" },
+        "featuredNote": { "type": "string" },
+        "hobbies": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "followerCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "handle", "role", "coverKey", "visibility", "followerCount", "followingCount", "postCount", "createdAt", "updatedAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Public social feed post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["Nổi bật", "Dự án", "Sự kiện", "Thảo luận"] },
+        "coverKey": { "type": "string", "enum": ["none", "hero", "spotlight", "event", "squad"] },
+        "mediaUrl": { "type": "string" },
+        "tags": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "authorRole", "content", "category", "coverKey", "tags", "visibility", "likeCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct 1:1 chat thread between two HTZK Team members.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "memberAId": { "type": "string" },
+        "memberAName": { "type": "string" },
+        "memberAHandle": { "type": "string" },
+        "memberAAvatar": { "type": "string" },
+        "memberBId": { "type": "string" },
+        "memberBName": { "type": "string" },
+        "memberBHandle": { "type": "string" },
+        "memberBAvatar": { "type": "string" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["text", "image", "file", "call"] },
+        "lastSenderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "memberAId", "memberAName", "memberAHandle", "memberBId", "memberBName", "memberBHandle", "lastMessageText", "lastMessageType", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a conversation supporting text, images, files, and call logs.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "file", "call"] },
+        "text": { "type": "string" },
+        "attachmentUrl": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentSize": { "type": "string" },
+        "attachmentMime": { "type": "string" },
+        "attachmentData": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "participantIds", "senderId", "senderName", "type", "text", "createdAt"]
+    },
+    "CallRecord": {
+      "title": "CallRecord",
+      "description": "Voice or video call signaling record between two HTZK Team members.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerAvatarUrl": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "calleeAvatarUrl": { "type": "string" },
+        "callType": { "type": "string", "enum": ["voice", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "accepted", "declined", "ended", "missed"] },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "participantIds", "callerId", "callerName", "calleeId", "calleeName", "callType", "status", "durationSeconds", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "PrivateUser" }, "description": "Private user account data." },
+    "/profiles/{userId}": { "schema": { "$ref": "MemberProfile" }, "description": "Public HTZK Team member profiles." },
+    "/posts/{postId}": { "schema": { "$ref": "SocialPost" }, "description": "Public social feed posts." },
+    "/conversations/{conversationId}": { "schema": { "$ref": "Conversation" }, "description": "Direct conversations between members." },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "ChatMessage" }, "description": "Messages inside direct conversations." },
+    "/calls/{callId}": { "schema": { "$ref": "CallRecord" }, "description": "Call signaling documents between members." }
+  }
+}
